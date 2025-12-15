@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    let humanScore =0;
+    let computerScore = 0;
+
+       function getComputerChoice(){
+        let choice = Math.floor(Math.random() * 5);
+        if(choice==0){
+            return "rock";
+        }
+        else if (choice==1){
+            return "paper";
+        }
+        else if(choice==2){
+            return "scissors";
+        }
+
+        else if(choice==3){
+            return "lizard"
+        }
+
+        else {
+            return "spock"
+        }
+      }
+        function getHumanChoice(){
+        let userChoice = prompt("Enter your choice as Rock, Paper, Scissors, lizard or spock");
+        return userChoice;
+       }
+    
+
+       function playGame(){
+
+            
+        function playRound(humanChoice, computerChoice){
+                if (humanChoice.toLowerCase()== "rock" && computerChoice == "rock" ||
+                    humanChoice.toLowerCase()== "paper" && computerChoice == "paper" ||
+                    humanChoice.toLowerCase()== "scissors" && computerChoice == "scissors" || 
+                    humanChoice.toLowerCase()== "lizard" && computerChoice == "lizard" ||
+                    humanChoice.toLowerCase()== "spock" && computerChoice == "spock"){
+                    console.log("Its a tie");
+                }
+                else if (humanChoice.toLowerCase()== "rock" && computerChoice == "paper" || 
+                        humanChoice.toLowerCase()== "paper" && computerChoice == "scissors"  || 
+                        humanChoice.toLowerCase()== "scissors" && computerChoice == "rock" ||
+                        humanChoice.toLowerCase()== "lizard" && computerChoice == "rock" ||
+                        humanChoice.toLowerCase()== "lizard" && computerChoice == "scissors" ||
+                        humanChoice.toLowerCase()== "spock" && computerChoice == "lizard" ||
+                        humanChoice.toLowerCase()== "rock" && computerChoice == "spock" ||
+                        humanChoice.toLowerCase()== "paper" && computerChoice == "lizard" ||
+                        humanChoice.toLowerCase()== "scissors" && computerChoice == "spock" ||
+                        humanChoice.toLowerCase()== "spock" && computerChoice == "paper" 
+                        ){           
+                        console.log("You lost! Better luck next time");
+                        computerScore = computerScore+1;
+                }
+                else { 
+                console.log("You won!!")
+                humanScore = humanScore + 1;
+                }
+            } 
+               
+       const humanSelection = getHumanChoice();
+       const computerSelection = getComputerChoice();
+
+       playRound(humanSelection, computerSelection);
+
+       }
+       for(i = 0 ;i<10;i++){
+       playGame();
+       }
+       console.log("User score " + humanScore);
+       console.log("Computer Score " + computerScore); 
+       if(humanScore > computerScore){
+        console.log("You win by majority!!");
+       }  
+       else{
+        console.log("Computer wins by Majority!!");
+       }
+
+    </script>
+</body>
+</html>
